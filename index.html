@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CycleX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        .vertical-footage {
+            aspect-ratio: 9 / 16;
+            background: #0a0a0a;
+            border: 1px solid #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        .vertical-footage::before {
+            content: '9:16 FOOTAGE';
+            color: #333;
+            font-size: 0.6rem;
+            font-weight: 900;
+            letter-spacing: 0.2em;
+        }
+        /* Typing Simulation Cursor */
+        .typewriter::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="p-6 md:p-12">
+
+    <!-- Header -->
+    <header class="mb-20">
+        <h1 id="brand-name" class="text-5xl md:text-8xl font-900 tracking-tighter uppercase typewriter"></h1>
+    </header>
+
+    <!-- Main Features -->
+    <section class="mb-32">
+        <div class="grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 id="feature-1" class="text-2xl md:text-4xl font-900 uppercase tracking-tighter typewriter text-zinc-400"></h2>
+                <p class="mt-4 text-zinc-600 font-bold uppercase text-sm">Step Tracking Integrated.</p>
+            </div>
+            <div>
+                <h2 id="feature-2" class="text-2xl md:text-4xl font-900 uppercase tracking-tighter typewriter text-zinc-400"></h2>
+                <p class="mt-4 text-zinc-600 font-bold uppercase text-sm">Custom Cycle Features Built-in.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9:16 Footage -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+        <div class="vertical-footage">
+            <video src="ad.mp4" autoplay muted loop class="w-full h-full object-cover"></video>
+        </div>
+        <div class="vertical-footage">
+            <video src="design.mp4" autoplay muted loop class="w-full h-full object-cover"></video>
+        </div>
+        <div class="vertical-footage">
+            <video src="cyclex.mp4" autoplay muted loop class="w-full h-full object-cover"></video>
+        
+    </section>
+
+    <!-- Contact/Action -->
+    <footer class="border-t border-zinc-900 pt-12 pb-20">
+        <div class="flex flex-col md:flex-row justify-between items-start gap-8">
+            <p id="footer-text" class="text-zinc-500 font-bold uppercase text-xs tracking-widest typewriter"></p>
+            <button class="bg-white text-black px-10 py-4 font-black uppercase text-sm hover:bg-zinc-200 transition">
+                Pre-Order
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Typing Simulator
+        function typeEffect(element, text, speed = 100) {
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(timer);
+                    element.classList.remove('typewriter');
+                }
+            }, speed);
+        }
+
+        window.onload = () => {
+            // Sequence the typing
+            const brand = document.getElementById('brand-name');
+            const f1 = document.getElementById('feature-1');
+            const f2 = document.getElementById('feature-2');
+            const foot = document.getElementById('footer-text');
+
+            typeEffect(brand, "CYCLEX", 150);
+            
+            setTimeout(() => {
+                typeEffect(f1, "ADDING STEPS", 80);
+            }, 1200);
+
+            setTimeout(() => {
+                typeEffect(f2, "CYCLE FEATURES", 80);
+            }, 2400);
+
+            setTimeout(() => {
+                typeEffect(foot, "READY TO RIDE.", 50);
+            }, 3600);
+        };
+    </script>
+</body>
+</html>
